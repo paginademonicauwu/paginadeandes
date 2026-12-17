@@ -405,8 +405,8 @@ export default function Home() {
                   'div',
                   { className: 'grid sm:grid-cols-2 gap-4' },
                   React.createElement('input', { value: form.service, onChange: (e) => setForm({ ...form, service: e.target.value }), className: 'border border-slate-300 rounded-lg px-4 py-2.5 text-sm' }),
-                  React.createElement('input', { placeholder: 'Origin -> Destination (e.g. Valparaiso -> Gothenburg)', value: form.route, onChange: (e) => setForm({ ...form, route: e.target.value }), className: 'border border-slate-300 rounded-lg px-4 py-2.5 text-sm' })
-                ),
+                  React.createElement('input', { placeholder: 'Origin -> Destination (e.g. Valparaiso -> Gothenburg)', value: form.route, onChange: (e) => setForm({ ...form, route: e.target.value }), className: 'border border-slate-300 rounded-lg px-4 py-2.5 text-sm' }),
+                
             React.createElement('textarea', { rows: 3, placeholder: 'Technical specs / Packaging / Target dates...', value: form.notes, onChange: (e) => setForm({ ...form, notes: e.target.value }), className: 'w-full border border-slate-300 rounded-lg px-4 py-2.5 text-sm' }),
             React.createElement('button', { type: 'submit', className: 'w-full bg-blue-800 hover:bg-blue-900 text-white font-bold py-4 rounded-xl' }, t.qBtn)
           )
