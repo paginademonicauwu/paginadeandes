@@ -419,8 +419,13 @@ export default function Home() {
       React.createElement('div', { className: 'text-white font-bold' }, 'ANDES CONTINENTAL'),
       React.createElement('div', null, 'ventas@andescontinental.cl · WhatsApp: +56 9 7745 2483'),
       React.createElement('div', null, t.addr),
-      React.createElement('div', { className: 'text-xs text-slate-500 pt-2' }, t.rights)
+            React.createElement('div', { className: 'text-xs text-slate-500 pt-2' }, t.rights)
     )
-  );
+  )
+);
 }
+
+    
+  
+
 
