@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState } from 'react';
@@ -212,9 +211,3 @@ export default function Home() {
           'Representación comercial directa de plantas procesadoras certificadas en Chile. Suministramos pescados pelágicos y moluscos bivalvos congelados a granel o en formatos personalizados según ficha técnica del comprador.',
         card1Points: [
           'Abastecimiento estacional en volumen (FCL 20 / 40 Reefer)',
-
- 
-               
-       
-        
-  
