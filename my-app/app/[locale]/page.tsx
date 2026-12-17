@@ -1,163 +1,220 @@
-"use client"
 
-import { useTranslations } from 'next-intl';
-import { Link } from '@/i18n/routing';
-import Image from 'next/image';
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Navbar } from "@/components/navbar"
-import { Footer } from "@/components/footer"
-import { ArrowRight, Package, Globe, TrendingUp, Shield, Clock } from "lucide-react"
+'use client';
+
+import React, { useState } from 'react';
+import { useParams, useRouter } from 'next/navigation';
+
+type Lang = 'en' | 'es';
+
+interface ProductItem {
+  id: string;
+  category: 'pelagic' | 'shellfish';
+  nameEn: string;
+  nameEs: string;
+  scientific: string;
+  formatsEn: string;
+  formatsEs: string;
+  complianceEn: string;
+  complianceEs: string;
+  schedule: number[];
+}
 
 export default function Home() {
-  const t = useTranslations('home');
+  const params = useParams();
+  const router = useRouter();
+  const rawLocale = typeof params?.locale === 'string' ? params.locale : 'en';
+  const initialLang: Lang = rawLocale === 'es' ? 'es' : 'en';
 
-  return (
-    <div className="min-h-screen bg-gradient-to-b from-background to-muted/20">
-      <Navbar />
-      
-      <div className="relative w-full mt-16 sm:mt-20 min-h-[500px] sm:min-h-[600px] md:min-h-[700px] flex items-center justify-center">
-        <div className="absolute inset-0 w-full h-full">
-          <Image
-            src="/bannermapa.png"
-            alt="Cobertura global"
-            fill
-            className="object-cover"
-            priority
-            quality={90}
-          />
-          <div className="absolute inset-0 bg-background/40 dark:bg-background/60 backdrop-blur-[1px]"></div>
-        </div>
+  const [lang, setLang] = useState<Lang>(initialLang);
+  const [activeCategory, setActiveCategory] = useState<'all' | 'pelagic' | 'shellfish'>('all');
+  const [quoteType, setQuoteType] = useState<'trading' | 'logistics'>('trading');
+
+  const [formData, setFormData] = useState({
+    company: '',
+    contactName: '',
+    email: '',
+    country: '',
+    species: 'Chilean Blue Mussels / Choritos (Mytilus chilensis)',
+    format: 'IQF Meat / Half-Shell / Vac-Pack',
+    volume: '1 x 40ft High Cube Reefer FCL',
+    incoterm: 'CIF Destination Port',
+    serviceType: 'Ocean Reefer Freight + Customs Clearance Chile',
+    originDest: '',
+    notes: '',
+  });
+
+  const switchLanguage = (targetLang: Lang) => {
+    setLang(targetLang);
+    try {
+      router.push(`/${targetLang}`);
+    } catch {
+      // Fallback handled by state
+    }
+  };
+
+  const handleFormSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const subject =
+      quoteType === 'trading'
+        ? `[Seafood Trading RFQ] ${formData.company} - ${formData.species}`
+        : `[Logistics & Comex RFQ] ${formData.company} - ${formData.serviceType}`;
+
+    const body =
+      quoteType === 'trading'
+        ? `Company: ${formData.company}\nContact: ${formData.contactName}\nEmail: ${formData.email}\nCountry / Port: ${formData.country}\n\n--- SEAFOOD TRADING REQUEST ---\nSpecies: ${formData.species}\nFormat & Specs: ${formData.format}\nEstimated Volume: ${formData.volume}\nPreferred Incoterm: ${formData.incoterm}\nNotes: ${formData.notes}`
+        : `Company: ${formData.company}\nContact: ${formData.contactName}\nEmail: ${formData.email}\nCountry / Port: ${formData.country}\n\n--- LOGISTICS & COMEX REQUEST ---\nService Required: ${formData.serviceType}\nOrigin / Destination: ${formData.originDest}\nCargo Details: ${formData.notes}`;
+
+    window.location.href = `mailto:ventas@andescontinental.cl?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`;
+  };
+
+  const copy = {
+    en: {
+      nav: {
+        home: 'Home',
+        trading: 'Seafood Trading',
+        seasonality: 'Seasonality',
+        logistics: 'Logistics & Comex',
+        quote: 'Request a Quote',
+      },
+      hero: {
+        badge: 'CHILEAN SEAFOOD EXPORTER & END-TO-END LOGISTICS',
+        title: 'Direct Chilean Seafood Supply & Global Cold Chain Logistics',
+        subtitle:
+          'We bridge EU-approved Chilean processing plants with high-volume international importers. Seasonal pelagic and shellfish supply tailored to your specifications, backed by full origin-to-destination logistics.',
+        ctaTrading: 'Explore Seafood Catalog',
+        ctaLogistics: 'Logistics & Comex Services',
+        trust1: 'EU-Approved Processing Plants (SERNAPESCA)',
+        trust2: 'Custom Specs & Private Label (OEM)',
+        trust3: 'Full Reefer Chain & Customs Clearance',
+      },
+      pillars: {
+        heading: 'Two Integrated Divisions, One Reliable Partner in Chile',
+        subheading:
+          'Whether you need to source container-load seafood directly from Chile or manage complex refrigerated cargo, our team controls every link of the chain.',
+        card1Title: 'International Seafood Trading',
+        card1Desc:
+          'Direct commercial representation of certified Chilean processing plants. We supply frozen pelagic fish and bivalve molluscs in bulk or customized retail and foodservice formats according to buyer specifications.',
+        card1Points: [
+          'Seasonal volume sourcing (FCL 20ft / 40ft Reefer)',
+          'Tailor-made cuts, glazing, and packaging',
+          'Pre-shipment quality inspection in Chile',
+        ],
+        card2Title: 'Foreign Trade & Cold Chain Logistics',
+        card2Desc:
+          'Years of operational expertise in Chilean ports (Valparaiso, San Antonio, Coronel, Puerto Montt). We handle inland transport, customs brokerage, sanitary certification, and international freight.',
+        card2Points: [
+          'End-to-end Reefer & Dry container management',
+          'Licensed Customs Brokerage & SERNAPESCA filings',
+          'Flexible FOB, CFR, and CIF delivery terms',
+        ],
+      },
+      catalog: {
+        badge: 'EXPORT PORTFOLIO',
+        title: 'Chilean Seafood Products',
+        subtitle:
+          'All products are processed in EU-authorized facilities and packed according to client technical specifications and target market regulations.',
+        filterAll: 'All Species',
+        filterPelagic: 'Pelagic Fish',
+        filterShellfish: 'Shellfish & Molluscs',
+        specsLabel: 'Available Formats:',
+        originLabel: 'Origin & Compliance:',
+        ctaProduct: 'Request Spec Sheet & Quote',
+      },
+      seasonality: {
+        badge: 'SUPPLY PLANNING',
+        title: 'Chilean Harvest & Availability Calendar',
+        subtitle:
+          'Plan your quarterly and annual procurement programs around natural fishing and harvesting windows in Chile (subject to official biological closures).',
+        colSpecies: 'Species',
+        months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        legendHigh: 'Peak Availability',
+        legendMed: 'Moderate / Frozen Stock',
+        legendClosed: 'Biological Closure / Low',
+      },
+      logisticsSection: {
+        badge: 'OPERATIONAL BACKBONE',
+        title: 'End-to-End Foreign Trade & Logistics',
+        subtitle:
+          'Our trading operations rely on our in-house logistics division—ensuring zero cold-chain breaks and seamless customs clearance from Chile to Europe, Asia, and the Americas.',
+        items: [
+          {
+            title: 'Reefer & Cold Chain Control',
+            desc: 'Continuous temperature monitoring (-18C to -25C) from southern Chilean processing plants to port of discharge.',
+          },
+          {
+            title: 'Customs & Sanitary Documentation',
+            desc: 'Full management of SERNAPESCA health certificates, Catch Certificates, Chile-EU Trade Agreement origin proofs, and B/L.',
+          },
+          {
+            title: 'Multimodal & Ocean Freight',
+            desc: 'Direct coordination of refrigerated trucking, port consolidation, and competitive ocean freight contracts with major shipping lines.',
+          },
+          {
+            title: '24/7 Operational Desk in Chile',
+            desc: 'Based in Vina del Mar / Valparaiso, providing real-time shipment tracking and immediate contingency resolution.',
+          },
+        ],
+      },
+      quoteSection: {
+        badge: 'B2B INQUIRIES',
+        title: 'Start a Commercial or Logistics Operation',
+        subtitle:
+          'Select your area of interest below. Our commercial desk in Chile responds within 24 business hours.',
+        tabTrading: 'Buy Seafood (Trading RFQ)',
+        tabLogistics: 'Logistics & Comex Quote',
+        company: 'Company Name *',
+        contactName: 'Contact Person & Title *',
+        email: 'Corporate Email *',
+        country: 'Country / Destination Port *',
+        species: 'Species of Interest',
+        format: 'Required Format / Specs',
+        volume: 'Estimated Volume',
+        incoterm: 'Preferred Incoterm',
+        serviceType: 'Logistics Service Required',
+        originDest: 'Origin & Destination',
+        notes: 'Technical Specifications / Additional Notes',
+        submit: 'Send Inquiry to ventas@andescontinental.cl',
+      },
+      footer: {
+        desc: 'Chilean Seafood Trading & International Logistics Solutions. Connecting certified Chilean supply with global markets.',
+        address: 'Renaca Norte 265, Office 510, Vina del Mar, Valparaiso, Chile',
+        hours: '24/7 Operational Support',
+        rights: '© 2026 Andes Continental. All rights reserved.',
+      },
+    },
+    es: {
+      nav: {
+        home: 'Inicio',
+        trading: 'Seafood Trading',
+        seasonality: 'Estacionalidad',
+        logistics: 'Logística & Comex',
+        quote: 'Cotizar',
+      },
+      hero: {
+        badge: 'EXPORTACIÓN DE PRODUCTOS DEL MAR Y LOGÍSTICA INTEGRAL',
+        title: 'Suministro Directo de Productos del Mar de Chile y Logística Global',
+        subtitle:
+          'Conectamos plantas procesadoras chilenas habilitadas para la UE con importadores internacionales de volumen. Oferta estacional de pelágicos y moluscos según especificaciones del cliente, respaldada por gestión logística integral de origen a destino.',
+        ctaTrading: 'Ver Catálogo Seafood',
+        ctaLogistics: 'Servicios Logísticos y Comex',
+        trust1: 'Plantas Habilitadas UE (SERNAPESCA)',
+        trust2: 'Formatos a Medida y Marca Propia',
+        trust3: 'Cadena de Frío Reefer y Aduana',
+      },
+      pillars: {
+        heading: 'Dos Áreas Integradas, Un Solo Socio Estratégico en Chile',
+        subheading:
+          'Ya sea que busque abastecerse por contenedores de productos del mar chilenos o coordinar operaciones complejas de carga refrigerada, controlamos toda la cadena.',
+        card1Title: 'Trading Internacional de Productos del Mar',
+        card1Desc:
+          'Representación comercial directa de plantas procesadoras certificadas en Chile. Suministramos pescados pelágicos y moluscos bivalvos congelados a granel o en formatos personalizados según ficha técnica del comprador.',
+        card1Points: [
+          'Abastecimiento estacional en volumen (FCL 20 / 40 Reefer)',
+
+ 
+               
+       
         
-        <div className="relative z-10 container mx-auto px-4 sm:px-6 py-12 sm:py-16 md:py-20">
-          <div className="text-center space-y-6 sm:space-y-8 max-w-5xl mx-auto">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent px-2 drop-shadow-lg">
-              {t('title')}
-            </h1>
-            <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-foreground/90 max-w-4xl mx-auto px-2 font-medium drop-shadow-md">
-              {t('subtitle')}
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 sm:gap-5 justify-center pt-6 sm:pt-8 px-2">
-              <Link href="/cotizar" className="w-full sm:w-auto">
-                <Button size="lg" className="w-full sm:w-auto text-base sm:text-lg px-8 sm:px-10 py-6 sm:py-7 shadow-xl hover:shadow-2xl transition-all">
-                  {t('cta1')}
-                  <ArrowRight className="ml-2 h-5 w-5 sm:h-6 sm:w-6" />
-                </Button>
-              </Link>
-              <Link href="/servicios" className="w-full sm:w-auto">
-                <Button size="lg" variant="outline" className="w-full sm:w-auto text-base sm:text-lg px-8 sm:px-10 py-6 sm:py-7 bg-background/90 dark:bg-background/80 backdrop-blur-sm border-2 shadow-xl hover:shadow-2xl transition-all">
-                  {t('cta2')}
-                </Button>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <section className="pt-12 sm:pt-16 pb-12 sm:pb-20 px-4 sm:px-6">
-        <div className="container mx-auto max-w-6xl">
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mt-12 sm:mt-20">
-            <Card className="border-2 hover:shadow-xl transition-all duration-300 hover:scale-105">
-              <CardHeader>
-                <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                  <Package className="h-6 w-6 text-primary" />
-                </div>
-                <CardTitle className="text-xl sm:text-2xl">{t('commodities.title')}</CardTitle>
-                <CardDescription className="text-sm sm:text-base">
-                  {t('commodities.description')}
-                </CardDescription>
-              </CardHeader>
-            </Card>
-
-            <Card className="border-2 hover:shadow-xl transition-all duration-300 hover:scale-105">
-              <CardHeader>
-                <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                  <Globe className="h-6 w-6 text-primary" />
-                </div>
-                <CardTitle className="text-xl sm:text-2xl">{t('cobertura.title')}</CardTitle>
-                <CardDescription className="text-sm sm:text-base">
-                  {t('cobertura.description')}
-                </CardDescription>
-              </CardHeader>
-            </Card>
-
-            <Card className="border-2 hover:shadow-xl transition-all duration-300 hover:scale-105 sm:col-span-2 lg:col-span-1">
-              <CardHeader>
-                <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                  <TrendingUp className="h-6 w-6 text-primary" />
-                </div>
-                <CardTitle className="text-xl sm:text-2xl">{t('oferta.title')}</CardTitle>
-                <CardDescription className="text-sm sm:text-base">
-                  {t('oferta.description')}
-                </CardDescription>
-              </CardHeader>
-            </Card>
-          </div>
-
-          <Card className="border-2 border-primary/30 bg-gradient-to-r from-primary/10 via-background to-accent/10 mt-12 sm:mt-20 mb-8 sm:mb-12">
-            <CardHeader>
-              <CardTitle className="text-xl sm:text-2xl md:text-3xl text-center mb-4 px-2">
-                {t('serviciosEspecializados.title')}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="text-center">
-              <p className="text-base sm:text-lg md:text-xl text-foreground font-medium max-w-4xl mx-auto px-4 leading-relaxed">
-                {t('serviciosEspecializados.description')}
-              </p>
-            </CardContent>
-          </Card>
-
-          <div className="grid sm:grid-cols-2 gap-6 sm:gap-8 mb-12">
-            <div className="relative w-full h-64 sm:h-80 md:h-96 rounded-xl overflow-hidden shadow-2xl border-2 border-primary/20 group hover:scale-[1.02] transition-transform duration-300">
-              <Image
-                src="/barcocarga.png"
-                alt="Barcos de carga y contenedores marítimos"
-                fill
-                className="object-cover group-hover:scale-105 transition-transform duration-500"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
-            </div>
-            <div className="relative w-full h-64 sm:h-80 md:h-96 rounded-xl overflow-hidden shadow-2xl border-2 border-primary/20 group hover:scale-[1.02] transition-transform duration-300">
-              <Image
-                src="/avioncargooo.png"
-                alt="Andes Continental Cargo - Aviones de carga"
-                fill
-                className="object-cover group-hover:scale-105 transition-transform duration-500"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
-            </div>
-          </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-2 gap-4 sm:gap-6">
-            <Card className="border-2">
-              <CardHeader>
-                <Shield className="h-7 w-7 sm:h-8 sm:w-8 text-primary mb-4" />
-                <CardTitle className="text-xl sm:text-2xl">{t('experiencia.title')}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm sm:text-base text-muted-foreground">
-                  {t('experiencia.description')}
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="border-2">
-              <CardHeader>
-                <Clock className="h-7 w-7 sm:h-8 sm:w-8 text-primary mb-4" />
-                <CardTitle className="text-xl sm:text-2xl">{t('soporte.title')}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm sm:text-base text-muted-foreground">
-                  {t('soporte.description')}
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      <Footer />
-    </div>
-  )
-}
+  
