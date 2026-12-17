@@ -212,7 +212,7 @@ export default function Home() {
         card1Desc:
           'Representación comercial directa de plantas procesadoras certificadas en Chile. Suministramos pescados pelágicos y moluscos bivalvos congelados a granel o en formatos personalizados según ficha técnica del comprador.',
         card1Points: [
-Abastecimiento estacional en volumen (FCL 20 / 40 Reefer)',
+'Abastecimiento estacional en volumen (FCL 20 / 40 Reefer)',
 'Cortes, glaseo y empaque según especificación del cliente',
 'Inspección de calidad previa al embarque en Chile',
 ],
