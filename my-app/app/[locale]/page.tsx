@@ -381,33 +381,33 @@ export default function Home() {
             React.createElement('button', { type: 'button', onClick: () => setQType('trading'), className: qType === 'trading' ? 'py-4 font-bold bg-blue-800 text-white text-sm' : 'py-4 font-bold bg-slate-100 text-slate-600 text-sm' }, t.qTab1),
             React.createElement('button', { type: 'button', onClick: () => setQType('logistics'), className: qType === 'logistics' ? 'py-4 font-bold bg-blue-800 text-white text-sm' : 'py-4 font-bold bg-slate-100 text-slate-600 text-sm' }, t.qTab2)
           ),
-          React.createElement(
+                    React.createElement(
             'form',
             { onSubmit: handleSubmit, className: 'p-6 sm:p-8 space-y-4' },
             React.createElement(
               'div',
               { className: 'grid sm:grid-cols-2 gap-4' },
-              React.createElement('input', { required: true, placeholder: 'Company Name *', value: form.company, onChange: (e) => setForm({ ...form, company: e.target.value }), className: 'border border-slate-300 rounded-lg px-4 py-2.5 text-sm' }),
-              React.createElement('input', { required: true, placeholder: 'Contact Person & Title *', value: form.contact, onChange: (e) => setForm({ ...form, contact: e.target.value }), className: 'border border-slate-300 rounded-lg px-4 py-2.5 text-sm' }),
-              React.createElement('input', { required: true, type: 'email', placeholder: 'Corporate Email *', value: form.email, onChange: (e) => setForm({ ...form, email: e.target.value }), className: 'border border-slate-300 rounded-lg px-4 py-2.5 text-sm' }),
-              React.createElement('input', { required: true, placeholder: 'Country / Destination Port *', value: form.country, onChange: (e) => setForm({ ...form, country: e.target.value }), className: 'border border-slate-300 rounded-lg px-4 py-2.5 text-sm' })
+              React.createElement('input', { required: true, placeholder: 'Company Name *', value: form.company, onChange: (e: React.ChangeEvent<HTMLInputElement>) => setForm({ ...form, company: e.target.value }), className: 'border border-slate-300 rounded-lg px-4 py-2.5 text-sm' }),
+              React.createElement('input', { required: true, placeholder: 'Contact Person & Title *', value: form.contact, onChange: (e: React.ChangeEvent<HTMLInputElement>) => setForm({ ...form, contact: e.target.value }), className: 'border border-slate-300 rounded-lg px-4 py-2.5 text-sm' }),
+              React.createElement('input', { required: true, type: 'email', placeholder: 'Corporate Email *', value: form.email, onChange: (e: React.ChangeEvent<HTMLInputElement>) => setForm({ ...form, email: e.target.value }), className: 'border border-slate-300 rounded-lg px-4 py-2.5 text-sm' }),
+              React.createElement('input', { required: true, placeholder: 'Country / Destination Port *', value: form.country, onChange: (e: React.ChangeEvent<HTMLInputElement>) => setForm({ ...form, country: e.target.value }), className: 'border border-slate-300 rounded-lg px-4 py-2.5 text-sm' })
             ),
             qType === 'trading'
               ? React.createElement(
                   'div',
                   { className: 'grid sm:grid-cols-2 gap-4' },
-                  React.createElement('input', { value: form.species, onChange: (e) => setForm({ ...form, species: e.target.value }), className: 'border border-slate-300 rounded-lg px-4 py-2.5 text-sm' }),
-                  React.createElement('input', { value: form.format, onChange: (e) => setForm({ ...form, format: e.target.value }), className: 'border border-slate-300 rounded-lg px-4 py-2.5 text-sm' }),
-                  React.createElement('input', { value: form.volume, onChange: (e) => setForm({ ...form, volume: e.target.value }), className: 'border border-slate-300 rounded-lg px-4 py-2.5 text-sm' }),
-                  React.createElement('input', { value: form.incoterm, onChange: (e) => setForm({ ...form, incoterm: e.target.value }), className: 'border border-slate-300 rounded-lg px-4 py-2.5 text-sm' })
+                  React.createElement('input', { value: form.species, onChange: (e: React.ChangeEvent<HTMLInputElement>) => setForm({ ...form, species: e.target.value }), className: 'border border-slate-300 rounded-lg px-4 py-2.5 text-sm' }),
+                  React.createElement('input', { value: form.format, onChange: (e: React.ChangeEvent<HTMLInputElement>) => setForm({ ...form, format: e.target.value }), className: 'border border-slate-300 rounded-lg px-4 py-2.5 text-sm' }),
+                  React.createElement('input', { value: form.volume, onChange: (e: React.ChangeEvent<HTMLInputElement>) => setForm({ ...form, volume: e.target.value }), className: 'border border-slate-300 rounded-lg px-4 py-2.5 text-sm' }),
+                  React.createElement('input', { value: form.incoterm, onChange: (e: React.ChangeEvent<HTMLInputElement>) => setForm({ ...form, incoterm: e.target.value }), className: 'border border-slate-300 rounded-lg px-4 py-2.5 text-sm' })
                 )
               : React.createElement(
                   'div',
                   { className: 'grid sm:grid-cols-2 gap-4' },
-                  React.createElement('input', { value: form.service, onChange: (e) => setForm({ ...form, service: e.target.value }), className: 'border border-slate-300 rounded-lg px-4 py-2.5 text-sm' }),
-                  React.createElement('input', { placeholder: 'Origin -> Destination (e.g. Valparaiso -> Gothenburg)', value: form.route, onChange: (e) => setForm({ ...form, route: e.target.value }), className: 'border border-slate-300 rounded-lg px-4 py-2.5 text-sm' }),
-                
-            React.createElement('textarea', { rows: 3, placeholder: 'Technical specs / Packaging / Target dates...', value: form.notes, onChange: (e) => setForm({ ...form, notes: e.target.value }), className: 'w-full border border-slate-300 rounded-lg px-4 py-2.5 text-sm' }),
+                  React.createElement('input', { value: form.service, onChange: (e: React.ChangeEvent<HTMLInputElement>) => setForm({ ...form, service: e.target.value }), className: 'border border-slate-300 rounded-lg px-4 py-2.5 text-sm' }),
+                  React.createElement('input', { placeholder: 'Origin -> Destination (e.g. Valparaiso -> Gothenburg)', value: form.route, onChange: (e: React.ChangeEvent<HTMLInputElement>) => setForm({ ...form, route: e.target.value }), className: 'border border-slate-300 rounded-lg px-4 py-2.5 text-sm' })
+                ),
+            React.createElement('textarea', { rows: 3, placeholder: 'Technical specs / Packaging / Target dates...', value: form.notes, onChange: (e: React.ChangeEvent<HTMLTextAreaElement>) => setForm({ ...form, notes: e.target.value }), className: 'w-full border border-slate-300 rounded-lg px-4 py-2.5 text-sm' }),
             React.createElement('button', { type: 'submit', className: 'w-full bg-blue-800 hover:bg-blue-900 text-white font-bold py-4 rounded-xl' }, t.qBtn)
           )
         )
@@ -419,12 +419,14 @@ export default function Home() {
       React.createElement('div', { className: 'text-white font-bold' }, 'ANDES CONTINENTAL'),
       React.createElement('div', null, 'ventas@andescontinental.cl · WhatsApp: +56 9 7745 2483'),
       React.createElement('div', null, t.addr),
-            React.createElement('div', { className: 'text-xs text-slate-500 pt-2' }, t.rights)
+      React.createElement('div', { className: 'text-xs text-slate-500 pt-2' }, t.rights)
     )
-  )
-);
+  );
 }
 
+            
+                 
+     
     
   
 
